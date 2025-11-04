@@ -208,87 +208,88 @@ export default function JobsPage() {
       </div>
 
       {/* Add Job Modal */}
-      {showModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4 backdrop-blur-sm">
-          <div className="bg-white rounded-2xl p-8 w-full max-w-md shadow-2xl">
-            <div className="flex justify-between items-start mb-6">
-              <div>
-                <h2 className="text-2xl font-bold text-slate-900">Post New Job</h2>
-                <p className="text-slate-600 text-sm mt-1">Create a new job opportunity</p>
-              </div>
-              <button
-                onClick={() => setShowModal(false)}
-                className="text-slate-400 hover:text-slate-600 text-2xl leading-none"
-              >
-                ✕
-              </button>
-            </div>
-
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div>
-                <label className="block text-sm font-semibold text-slate-900 mb-2">
-                  Job Title <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  name="job_name"
-                  value={formData.job_name}
-                  onChange={handleChange}
-                  required
-                  placeholder="e.g., Senior Software Engineer"
-                  className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-slate-50 transition-all duration-200"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold text-slate-900 mb-2">
-                  Company Name <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  name="company_name"
-                  value={formData.company_name}
-                  onChange={handleChange}
-                  required
-                  placeholder="e.g., Tech Corp"
-                  className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-slate-50 transition-all duration-200"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-semibold text-slate-900 mb-2">
-                  Job Description
-                </label>
-                <textarea
-                  name="job_details"
-                  value={formData.job_details}
-                  onChange={handleChange}
-                  rows={5}
-                  placeholder="Enter job description&#10;Requirements&#10;Benefits&#10;Responsibilities"
-                  className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent bg-slate-50 transition-all duration-200 resize-none"
-                />
-              </div>
-
-              <div className="flex gap-3 pt-4">
-                <button
-                  type="button"
-                  onClick={() => setShowModal(false)}
-                  className="flex-1 px-4 py-3 border-2 border-slate-300 text-slate-700 font-semibold rounded-lg hover:bg-slate-50 transition-colors duration-200"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="flex-1 px-4 py-3 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 disabled:from-slate-400 disabled:to-slate-400 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200 disabled:cursor-not-allowed"
-                >
-                  {loading ? 'Posting...' : 'Post Job'}
-                </button>
-              </div>
-            </form>
-          </div>
+     {showModal && (
+  <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4 backdrop-blur-sm overflow-y-auto">
+    <div className="bg-white rounded-2xl p-8 my-8 w-full max-w-md shadow-2xl">
+      <div className="flex justify-between items-start mb-6">
+        <div>
+          <h2 className="text-2xl font-bold text-slate-900">Post New Job</h2>
+          <p className="text-slate-600 text-sm mt-1">Create a new job opportunity</p>
         </div>
-      )}
+        <button
+          onClick={() => setShowModal(false)}
+          className="text-slate-400 hover:text-slate-600 text-2xl leading-none"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div>
+          <label className="block text-sm font-semibold text-slate-900 mb-2">
+            Job Title <span className="text-red-500">*</span>
+          </label>
+          <input
+            type="text"
+            name="job_name"
+            value={formData.job_name}
+            onChange={handleChange}
+            required
+            placeholder="e.g., Senior Software Engineer"
+            className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent text-slate-900 placeholder:text-slate-400 transition-all duration-200"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-semibold text-slate-900 mb-2">
+            Company Name <span className="text-red-500">*</span>
+          </label>
+          <input
+            type="text"
+            name="company_name"
+            value={formData.company_name}
+            onChange={handleChange}
+            required
+            placeholder="e.g., Tech Corp"
+            className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent text-slate-900 placeholder:text-slate-400 transition-all duration-200"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-semibold text-slate-900 mb-2">
+            Job Description
+          </label>
+          <textarea
+            name="job_details"
+            value={formData.job_details}
+            onChange={handleChange}
+            rows={5}
+            placeholder="Enter job description&#10;Requirements&#10;Benefits&#10;Responsibilities"
+            className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent text-slate-900 placeholder:text-slate-400 transition-all duration-200 resize-none"
+          />
+        </div>
+
+        <div className="flex gap-3 pt-4">
+          <button
+            type="button"
+            onClick={() => setShowModal(false)}
+            className="flex-1 px-4 py-3 border-2 border-slate-300 text-slate-700 font-semibold rounded-lg hover:bg-slate-50 transition-colors duration-200"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            disabled={loading}
+            className="flex-1 px-4 py-3 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 disabled:from-slate-400 disabled:to-slate-400 text-white font-semibold rounded-lg shadow-md hover:shadow-lg transition-all duration-200 disabled:cursor-not-allowed"
+          >
+            {loading ? 'Posting...' : 'Post Job'}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+)}
+
 
       {/* Matches Modal */}
       {showMatchesModal && (
